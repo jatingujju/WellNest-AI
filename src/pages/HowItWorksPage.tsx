@@ -26,7 +26,7 @@ const steps = [
     color: 'bg-lavender-100 text-lavender-600',
     title: 'Discover your personal patterns',
     description:
-      'As your entries build up, WellNest AI connects the dots. You might learn that late nights cost you two mood points the next day, or that your walking streak keeps your energy steady.',
+      'As your entries build up, you can compare your recorded mood, sleep and habit completion over time.',
     chips: ['Weekly trends', 'Mood and sleep links', 'Habit impact'],
   },
   {

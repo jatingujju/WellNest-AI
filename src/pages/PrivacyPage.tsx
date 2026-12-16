@@ -1,33 +1,12 @@
 import { ShieldCheck } from 'lucide-react';
 import { WellnessDisclaimer } from '@/components/ui/WellnessDisclaimer';
 
-const sections = [
-  {
-    title: '1. Our approach to your privacy',
-    body: 'WellNest AI is built on a simple principle: your wellness data belongs to you. Your mood check-ins, sleep logs, habits and journal entries are private to your account. We do not sell personal data, and we do not use your journal content for advertising.',
-  },
-  {
-    title: '2. What we collect',
-    body: 'We collect the information you enter into the app — your check-ins, logs, notes and journal entries — plus basic account details such as your email address. This preview contains demonstration data only and stores nothing about you.',
-  },
-  {
-    title: '3. How your data is used',
-    body: 'Your entries are used to show you your own trends and to power your AI wellness summaries. Your data is never used to make medical decisions, and it is never shared with third parties for marketing.',
-  },
-  {
-    title: '4. AI and your data',
-    body: 'The AI wellness assistant works from your own logged patterns to offer reflective, general wellness guidance. It is not a medical service, it does not diagnose conditions, and its suggestions are generated from your trends — not from a clinical rulebook.',
-  },
-  {
-    title: '5. Your controls',
-    body: 'You can view, export and delete your entries at any time from Settings. Deleting an entry removes it from your account and from your trends.',
-  },
-  {
-    title: '6. Placeholder notice',
-    body: 'This page is a privacy policy placeholder for the Phase 1 preview. The complete policy will be published before launch, and this section will be updated to reflect the final data practices.',
-  },
+const sections=[
+ {title:'Test accounts',body:'Use fictional wellness records during testing. The connected authentication service manages your sign-in. Sign out on shared devices.'},
+ {title:'Stored records',body:'Your display name and entries are saved in the connected Supabase database. Access relies on database policies. Project administrators can access records. This app does not provide end-to-end encryption.'},
+ {title:'Nest and your reports',body:'This version calculates reports in your browser. The optional built-in browser model receives only the question for topic selection. Nest does not save this chat to the database or read your journal text.'},
+ {title:'Export and deletion',body:'Settings exports records to a JSON file or removes wellness records from the active database. Your login and profile remain. Contact the project owner for account deletion. Deleting records does not remove backups or downloaded copies.'}
 ];
-
 export function PrivacyPage() {
   return (
     <>
@@ -37,7 +16,7 @@ export function PrivacyPage() {
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-mint-400/15">
               <ShieldCheck className="h-7 w-7 text-mint-300" />
             </span>
-            <h1 className="mt-6 text-4xl font-semibold text-white sm:text-5xl">Privacy Policy</h1>
+            <h1 className="mt-6 text-4xl font-semibold text-white sm:text-5xl">Privacy information</h1>
             <p className="mt-4 text-navy-100">
               How WellNest AI keeps your wellness information private.
             </p>
@@ -55,7 +34,7 @@ export function PrivacyPage() {
             </div>
           ))}
         </div>
-        <p className="mt-14 text-sm text-ink-400">Last updated: December 2026 (preview draft).</p>
+        <p className="mt-14 text-sm text-ink-400">Test release · December 2026.</p>
       </section>
     </>
   );

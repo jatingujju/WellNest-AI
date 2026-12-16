@@ -151,7 +151,7 @@ const features: Feature[] = [
     eyebrow: 'Feature 01',
     title: 'Daily Mood Tracker',
     description:
-      'A one-tap check-in that captures how your day actually felt. Over time, WellNest AI turns those moments into a map of your emotional rhythm — what lifts you, what drains you, and what to protect.',
+      'A one-tap check-in that captures how your day actually felt. Review your recorded check-ins over time.',
     bullets: ['Quick emoji check-ins', 'Optional notes for context', 'Weekly and monthly mood views'],
     preview: moodPreview,
   },
@@ -161,8 +161,8 @@ const features: Feature[] = [
     eyebrow: 'Feature 02',
     title: 'Sleep Tracker',
     description:
-      'Log your bedtime, wake time and how rested you feel. WellNest AI connects your nights to your days, so you can see the real effect of rest on your energy and mood.',
-    bullets: ['Bedtime and wake time logging', 'Simple sleep quality ratings', 'Rest vs. mood correlations'],
+      'Log your bedtime, wake time and how rested you feel. Review recorded sleep duration alongside mood logs in your report.',
+    bullets: ['Bedtime and wake time logging', 'Simple sleep quality ratings', 'Recorded sleep duration'],
     preview: sleepPreview,
   },
   {
@@ -171,8 +171,8 @@ const features: Feature[] = [
     eyebrow: 'Feature 03',
     title: 'Habit Tracker',
     description:
-      'Choose a few habits that matter to you and watch gentle streaks grow. No guilt mechanics — just steady, visible progress that makes the healthy choice the easy one.',
-    bullets: ['Flexible daily habits', 'Encouraging streaks', 'Weekly completion progress'],
+      'Choose a few habits that matter to you and review your completed check-offs. No guilt mechanics — just steady, visible progress that makes the healthy choice the easy one.',
+    bullets: ['Flexible daily habits', 'Daily check-offs', 'Weekly completion progress'],
     preview: habitPreview,
   },
   {
@@ -181,7 +181,7 @@ const features: Feature[] = [
     eyebrow: 'Feature 04',
     title: 'Private Journal',
     description:
-      'A quiet space to put your day into words. Reflective prompts make it easy to start, and everything you write stays private — a journal that is yours alone.',
+      'A quiet space to put your day into words. Reflective prompts make it easy to start, and your entries are stored in your account.',
     bullets: ['Thoughtful daily prompts', 'Private by default', 'Revisit past entries anytime'],
     preview: journalPreview,
   },
@@ -191,8 +191,8 @@ const features: Feature[] = [
     eyebrow: 'Feature 05',
     title: 'AI Wellness Assistant',
     description:
-      'A warm, reflective companion that reads your own trends and offers gentle suggestions. It never diagnoses, never prescribes — it simply helps you notice what your data is telling you.',
-    bullets: ['Conversational check-ins', 'Pattern-based suggestions', 'Clear wellness boundaries'],
+      'Nest summarizes your entries with rules and optional on-device AI topic selection.',
+    bullets: ['Conversational check-ins', 'Data-based summaries', 'Clear wellness boundaries'],
     preview: aiPreview,
   },
   {
@@ -202,7 +202,7 @@ const features: Feature[] = [
     title: 'Personal Wellness Reports',
     description:
       'Weekly and monthly summaries of your mood, sleep, habits and journaling — a friendly snapshot of your progress you can review, reflect on, and share with yourself.',
-    bullets: ['Weekly insight summaries', 'Monthly trend reports', 'Downloadable on Premium'],
+    bullets: ['Weekly insight summaries', 'Monthly trend reports', 'JSON report downloads'],
     preview: reportPreview,
   },
 ];

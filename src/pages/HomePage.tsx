@@ -36,13 +36,13 @@ const introFeatures = [
   {
     icon: Moon,
     title: 'Sleep Insights',
-    description: 'Log your nights and see how rest shapes your energy, focus and mood the next day.',
+    description: 'Log your nights and review your recorded sleep duration.',
     accent: 'bg-navy-50 text-navy-500',
   },
   {
     icon: Sparkles,
-    title: 'AI Wellness Companion',
-    description: 'Friendly, reflective guidance based on your own trends — never diagnoses, always yours.',
+    title: 'Wellness Companion',
+    description: 'Ask about your logged mood, sleep, habits or journal activity.',
     accent: 'bg-lavender-100 text-lavender-600',
   },
 ];
@@ -67,10 +67,10 @@ const howItWorks = [
 
 const benefits = [
   { icon: TrendingUp, title: 'See your trends', text: 'Weekly views show how far you have come, not just how you feel today.' },
-  { icon: Flame, title: 'Build momentum', text: 'Gentle streaks keep the habits you care about alive, without the guilt.' },
+  { icon: Flame, title: 'Build momentum', text: 'Track the habits you care about with daily check-offs.' },
   { icon: BookOpen, title: 'Reflect with journaling', text: 'A private space to put your day into words, with thoughtful prompts.' },
-  { icon: Bell, title: 'Stay on track', text: 'Soft reminders nudge you at the right moment, never at the wrong one.' },
-  { icon: Heart, title: 'Keep it private', text: 'Your wellness data is yours. It stays private, always.' },
+  { icon: Bell, title: 'Stay on track', text: 'Open your dashboard whenever you want to check in.' },
+  { icon: Heart, title: 'Keep it private', text: 'Your account stores records in the connected database.' },
   { icon: Sunrise, title: 'Start small', text: 'Two minutes a day is enough. Consistency beats intensity.' },
 ];
 
@@ -78,16 +78,16 @@ const plans = [
   {
     name: 'Free',
     price: '$0',
-    period: 'forever',
+    period: 'beta',
     tagline: 'Everything you need to begin.',
-    features: ['Daily mood tracking', 'Basic sleep tracking', 'Habit tracking', 'Private journal', 'Basic dashboard'],
+    features: ['Daily mood tracking', 'Sleep tracking', 'Habit tracking', 'Private journal', 'Dashboard and downloadable reports'],
     highlighted: false,
   },
   {
     name: 'Premium',
-    price: '$9',
-    period: 'per month',
-    tagline: 'For deeper insight and growth.',
+    price: 'TBD',
+    period: 'planned',
+    tagline: 'Future hosted plans, once available.',
     features: [
       'Everything in Free',
       'Advanced wellness insights',
@@ -106,11 +106,11 @@ const faqs = [
   },
   {
     q: 'What does the AI actually do?',
-    a: 'It looks at the moods, sleep and habits you log and reflects your own trends back to you — for example, how your energy shifts after a well-rested week. It offers encouragement and gentle suggestions, never medical advice.',
+    a: 'It summarizes your recorded data. Rules select the topic by default. Supported browsers can use on-device AI for topic selection if you enable it.',
   },
   {
     q: 'Is my data private?',
-    a: 'Yes. Your journal and check-ins are private to you. We believe wellness data belongs to the person who created it, and you stay in control of it.',
+    a: 'The connected database stores records by account. You can export or delete your records in Settings.',
   },
   {
     q: 'How much time does it take each day?',
@@ -118,7 +118,7 @@ const faqs = [
   },
   {
     q: 'Do I need the Premium plan?',
-    a: 'Not at all. The Free plan covers daily tracking and your basic dashboard. Premium adds deeper insights, longer history and richer AI summaries whenever you are ready for them.',
+    a: 'The beta includes all working trackers and reports. Premium plans are not available yet.',
   },
 ];
 
@@ -258,14 +258,14 @@ export function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-mint-200 animate-fade-in">
-              <Sparkles className="h-3.5 w-3.5" /> Your Personal AI Wellness Companion
+              <Sparkles className="h-3.5 w-3.5" /> Your Personal Wellness Companion
             </span>
             <h1 className="mt-6 text-4xl font-semibold text-white sm:text-5xl lg:text-6xl animate-fade-up">
               Build a Healthier You, <span className="text-gradient-mint">One Day at a Time.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-navy-100 animate-fade-up">
               Understand your daily wellness patterns, develop healthier habits and make time for
-              yourself with your personal AI wellness companion.
+              yourself with your personal wellness companion.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-up">
               <Button to="/signup" variant="secondary" size="lg">
@@ -297,7 +297,7 @@ export function HomePage() {
               align="left"
               eyebrow="Welcome to WellNest AI"
               title="Wellness that fits into your everyday life"
-              subtitle="Most wellness tools ask you to change everything at once. WellNest AI starts smaller — with your real day. A two-minute check-in helps you understand how sleep, habits and mood shape each other, and a thoughtful AI companion reflects your patterns back with warmth, not judgement."
+              subtitle="Most wellness tools ask you to change everything at once. WellNest AI starts smaller — with your real day. A two-minute check-in helps you understand how sleep, habits and mood shape each other, and your dashboard summarizes the records you enter."
             />
             <div className="mt-8 flex flex-wrap gap-3">
               {['Private by design', 'Two minutes a day', 'Backed by your own data'].map((chip) => (
@@ -387,8 +387,8 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <SectionHeading
             eyebrow="Pricing"
-            title="Start free. Upgrade when you are ready."
-            subtitle="Every plan begins with a gentle daily practice. Premium simply adds more depth when you want it."
+            title="Start with the free beta"
+            subtitle="The current application is free during testing."
           />
           <div className="mx-auto mt-14 grid max-w-4xl gap-8 md:grid-cols-2">
             {plans.map((plan) => (
@@ -400,7 +400,7 @@ export function HomePage() {
               >
                 {plan.highlighted && (
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-mint-400 px-4 py-1 text-xs font-bold text-navy-800">
-                    Most popular
+                    Planned
                   </span>
                 )}
                 <h3 className="font-display text-lg font-semibold text-navy-800">{plan.name}</h3>
@@ -423,11 +423,11 @@ export function HomePage() {
                 </ul>
                 <div className="mt-8">
                   <Button
-                    to="/signup"
+                    to={plan.highlighted ? "/pricing" : "/signup"}
                     variant={plan.highlighted ? 'primary' : 'secondary'}
                     className="w-full"
                   >
-                    {plan.highlighted ? 'Try Premium' : 'Start Free'}
+                    {plan.highlighted ? 'View plan information' : 'Start Free'}
                   </Button>
                 </div>
               </Card>

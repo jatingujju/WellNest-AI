@@ -1,4 +1,4 @@
-import { Heart, Mail } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { Link } from '@/router';
 import { Logo } from './Logo';
 
@@ -9,7 +9,7 @@ const columns = [
       { label: 'Features', to: '/features' },
       { label: 'How It Works', to: '/how-it-works' },
       { label: 'Pricing', to: '/pricing' },
-      { label: 'Dashboard Preview', to: '/dashboard' },
+      { label: 'My dashboard', to: '/dashboard' },
     ],
   },
   {
@@ -24,7 +24,6 @@ const columns = [
     title: 'Company',
     links: [
       { label: 'Privacy Policy', to: '/privacy' },
-      { label: 'Contact', to: 'mailto:hello@wellnestai.app' },
     ],
   },
 ];
@@ -40,12 +39,7 @@ export function Footer() {
               Your personal AI wellness companion. Track your days, discover your patterns, build
               healthier routines.
             </p>
-            <a
-              href="mailto:hello@wellnestai.app"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-mint-300 hover:text-mint-200"
-            >
-              <Mail className="h-4 w-4" /> hello@wellnestai.app
-            </a>
+
           </div>
 
           {columns.map((col) => (
@@ -72,8 +66,7 @@ export function Footer() {
         <div className="mt-14 rounded-2xl border border-white/10 bg-white/5 p-5 text-xs leading-relaxed text-navy-100">
           WellNest AI is a general wellness product, not a medical device or healthcare provider. It
           does not diagnose, treat, or cure any medical or mental health condition, and it does not
-          replace advice from qualified professionals. All data shown in this preview is
-          demonstration data only.
+          replace advice from qualified professionals. Marketing illustrations display demonstration data. The personal dashboard uses your saved entries.
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">

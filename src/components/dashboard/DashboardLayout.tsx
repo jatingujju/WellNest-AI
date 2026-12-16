@@ -24,10 +24,7 @@ export function DashboardLayout({
           <div className="mx-auto max-w-6xl">{children}</div>
           <div className="mx-auto mt-10 max-w-6xl">
             <WellnessDisclaimer>
-              <span className="font-semibold text-navy-800">Demo data:</span> everything shown in this
-              dashboard is sample demonstration data. WellNest AI is a general wellness tool, not a
-              medical service — it does not diagnose conditions or replace advice from qualified
-              healthcare professionals.
+              WellNest is a wellness tracker. It summarizes your own records and does not provide diagnosis or treatment.
             </WellnessDisclaimer>
           </div>
         </main>

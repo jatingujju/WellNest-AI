@@ -16,7 +16,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function genericAuthError(error: unknown): string {
-  console.error('Authentication request failed', error);
+  void error;
   return 'We could not complete that request. Please check your details and try again.';
 }
 
@@ -52,7 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if(event==='PASSWORD_RECOVERY') window.location.hash='/reset-password';
       if (!mounted) return;
       setSession(nextSession);
       setLoading(false);
@@ -107,7 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!supabase) return { error: 'Account connection is unavailable right now. Please try again later.' };
         try {
           const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-            redirectTo: `${window.location.origin}/#/reset-password`,
+            redirectTo: `${window.location.origin}/`,
           });
           return { error: error ? genericAuthError(error) : null };
         } catch (error) {

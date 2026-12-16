@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { Link, navigate, useRoute } from '@/router';
 import { Logo } from '@/components/layout/Logo';
+import { useAccountData, useWellNest, useAction } from '@/lib/store';
+import { ErrorText } from './LiveWidgets';
 
 const navItems = [
   { label: 'Overview', to: '/dashboard', icon: LayoutDashboard },
@@ -21,7 +23,7 @@ const navItems = [
   { label: 'Sleep Tracker', to: '/dashboard/sleep', icon: MoonStar },
   { label: 'Habit Tracker', to: '/dashboard/habits', icon: CalendarCheck },
   { label: 'Journal', to: '/dashboard/journal', icon: BookHeart },
-  { label: 'AI Wellness Assistant', to: '/dashboard/assistant', icon: Bot },
+  { label: 'Wellness Assistant', to: '/dashboard/assistant', icon: Bot },
   { label: 'Reports', to: '/dashboard/reports', icon: FileBarChart },
   { label: 'Settings', to: '/dashboard/settings', icon: Settings },
 ];
@@ -29,11 +31,14 @@ const navItems = [
 export function Sidebar() {
   const { path } = useRoute();
   const [open, setOpen] = useState(false);
+  const { user } = useAccountData();
+  const { logout } = useWellNest();
+  const action = useAction();
 
   const content = (
     <div className="flex h-full flex-col">
       <div className="px-5 py-6">
-        <Logo />
+        <Logo light />
       </div>
       <nav className="flex-1 space-y-1 px-3">
         {navItems.map((item) => {
@@ -42,6 +47,7 @@ export function Sidebar() {
             <Link
               key={item.to}
               to={item.to}
+              onClick={() => setOpen(false)}
               className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-200 ${
                 active
                   ? 'bg-mint-400/15 text-mint-300'
@@ -57,21 +63,23 @@ export function Sidebar() {
       <div className="border-t border-white/10 p-4">
         <div className="flex items-center gap-3 rounded-2xl bg-white/5 p-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-mint-400 font-display text-sm font-bold text-navy-800">
-            A
+            {user.name.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">Alex Morgan</p>
-            <p className="truncate text-xs text-navy-200">Free plan · Demo</p>
+            <p className="truncate text-sm font-semibold text-white">{user.name}</p>
+            <p className="truncate text-xs text-navy-200">WellNest member</p>
           </div>
           <button
             type="button"
-            onClick={() => navigate('/')}
+            onClick={() => void action.run(async () => { await logout(); navigate('/'); })}
+            disabled={action.busy}
             title="Log out"
             className="rounded-lg p-2 text-navy-200 transition-colors hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
+        <ErrorText message={action.error} />
       </div>
     </div>
   );
