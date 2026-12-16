@@ -21,6 +21,7 @@ function genericAuthError(error: unknown): string {
 }
 
 async function ensureProfile(displayName = ''): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.');
   const { data, error } = await supabase.from('profiles').select('id').maybeSingle();
   if (error) throw error;
   if (data) return;
@@ -37,6 +38,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let mounted = true;
+
+    if (!supabase) {
+      setLoading(false);
+      return () => {
+        mounted = false;
+      };
+    }
 
     supabase.auth.getSession().then(({ data }) => {
       if (!mounted) return;
@@ -62,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       loading,
       async signUp(displayName, email, password) {
+        if (!supabase) return { error: 'Account connection is unavailable right now. Please try again later.', needsConfirmation: false };
         try {
           const { data, error } = await supabase.auth.signUp({
             email: email.trim().toLowerCase(),
@@ -76,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       async signIn(email, password) {
+        if (!supabase) return { error: 'Account connection is unavailable right now. Please try again later.' };
         try {
           const { data, error } = await supabase.auth.signInWithPassword({
             email: email.trim().toLowerCase(),
@@ -89,10 +99,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       async signOut() {
+        if (!supabase) return { error: null };
         const { error } = await supabase.auth.signOut();
         return { error: error ? genericAuthError(error) : null };
       },
       async resetPassword(email) {
+        if (!supabase) return { error: 'Account connection is unavailable right now. Please try again later.' };
         try {
           const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
             redirectTo: `${window.location.origin}/#/reset-password`,
@@ -103,6 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       async updatePassword(password) {
+        if (!supabase) return { error: 'Account connection is unavailable right now. Please try again later.' };
         try {
           const { error } = await supabase.auth.updateUser({ password });
           return { error: error ? genericAuthError(error) : null };
